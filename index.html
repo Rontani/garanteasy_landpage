@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garanteasy · Franquia de seguros para imobiliárias</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #1B1F3B;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header estilizado */
+        .header {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(26, 31, 59, 0.08);
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-garanteasy {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #1B1F3B;
+        }
+
+        .logo-garanteasy span {
+            color: #F9A826;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #F9A826;
+            color: #1B1F3B;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #F9A826;
+            color: #1B1F3B;
+        }
+
+        .btn-solid-small {
+            background: #3A7BD5;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-solid-small:hover {
+            background: #2a5fb0;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 3rem 0 5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #1B1F3B;
+            margin-bottom: 1rem;
+        }
+
+        .hero-highlight {
+            background: #F9A826;
+            color: #1B1F3B;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #4a4f6b;
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+
+        /* Benefícios em grid menor */
+        .benefits-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-mini-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            color: #1B1F3B;
+        }
+
+        .benefit-mini-item::before {
+            content: "✓";
+            background: #F9A826;
+            color: #1B1F3B;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* Botões hero */
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: #3A7BD5;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 16px rgba(58, 123, 213, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #2a5fb0;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(58, 123, 213, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #1B1F3B;
+            color: #1B1F3B;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #1B1F3B;
+            color: white;
+        }
+
+        /* Card da Calculadora */
+        .calculator-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(26, 31, 59, 0.25);
+            overflow: hidden;
+            border: 1px solid rgba(249, 168, 38, 0.2);
+        }
+
+        .calculator-header {
+            background: #1B1F3B;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calculator-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .calculator-header span {
+            background: #F9A826;
+            color: #1B1F3B;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            background: #f8fafc;
+        }
+
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .calculator-footer {
+            padding: 1rem 2rem;
+            background: #f8faff;
+            border-top: 1px solid #e9ebf5;
+            font-size: 0.9rem;
+            color: #4a4f6b;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* Seção Problemas + Soluções (inspirada na L8) */
+        .problems-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .section-tag {
+            color: #F9A826;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .problems-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1B1F3B;
+            margin-bottom: 3rem;
+            line-height: 1.2;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .problem-item {
+            background: #f8faff;
+            padding: 2rem;
+            border-radius: 24px;
+            border: 1px solid #e9ebf5;
+        }
+
+        .problem-number {
+            color: #F9A826;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-item h3 {
+            font-size: 1.5rem;
+            color: #1B1F3B;
+            margin-bottom: 1rem;
+        }
+
+        .problem-item p {
+            color: #5f6482;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-link {
+            color: #3A7BD5;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .problem-link:hover {
+            color: #F9A826;
+        }
+
+        /* Seção de diferenciais */
+        .differentials {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #1B1F3B 0%, #2d3366 100%);
+            color: white;
+        }
+
+        .differentials h2 {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .diff-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .diff-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .diff-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .diff-item p {
+            color: #cacede;
+            font-size: 0.95rem;
+        }
+
+        /* Seção de resultados */
+        .results {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+
+        .results h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #1B1F3B;
+            margin-bottom: 3rem;
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .case-item {
+            background: #f8faff;
+            padding: 2rem;
+            border-radius: 24px;
+            border: 1px solid #e9ebf5;
+        }
+
+        .case-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #3A7BD5;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-value span {
+            font-size: 0.9rem;
+            color: #7c82a0;
+        }
+
+        .case-item h4 {
+            font-size: 1.2rem;
+            color: #1B1F3B;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-item p {
+            color: #5f6482;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-success {
+            background: #F9A826;
+            color: #1B1F3B;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        /* Formulário de interesse */
+        .interest-section {
+            padding: 5rem 0;
+            background: #1B1F3B;
+            color: white;
+        }
+
+        .interest-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .interest-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .interest-content h2 span {
+            color: #F9A826;
+        }
+
+        .interest-content p {
+            color: #cacede;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .interest-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 32px;
+            color: #1B1F3B;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1.5px solid #e0e3f0;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #F9A826;
+        }
+
+        .btn-submit {
+            background: #F9A826;
+            color: #1B1F3B;
+            border: none;
+            padding: 1.2rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background: #f5b342;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(249, 168, 38, 0.3);
+        }
+
+        /* CTA final com múltiplos botões */
+        .final-cta {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.2rem;
+            color: #1B1F3B;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            color: #4a4f6b;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-primary {
+            background: #3A7BD5;
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cta-secondary {
+            background: transparent;
+            border: 2px solid #1B1F3B;
+            color: #1B1F3B;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cta-secondary:hover {
+            background: #1B1F3B;
+            color: white;
+        }
+
+        .footer {
+            padding: 2rem 0;
+            background: #f8faff;
+            color: #5f6482;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #e9ebf5;
+        }
+
+        /* Responsivo */
+        @media (max-width: 900px) {
+            .hero-grid,
+            .interest-grid,
+            .problems-grid,
+            .diff-grid,
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .header-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo-garanteasy">Garanteasy<span>.</span></div>
+            <div class="header-buttons">
+                <button class="btn-outline" onclick="alert('Redirecionar para simulação')">📊 Simular</button>
+                <button class="btn-solid-small" onclick="alert('Abrir formulário')">🔓 Seja franqueado</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section com calculadora -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-highlight">⚡ EXCLUSIVO PARA IMOBILIÁRIAS</div>
+                    <h1>Sua imobiliária com mais receita recorrente e menos custo operacional</h1>
+                    <p class="hero-description">Sem aumentar o time, sem aumentar o risco e sem complicar a operação. A Garanteasy ajuda imobiliárias a aumentarem receita, reduzirem custos e tirarem o peso do operacional.</p>
+                    
+                    <div class="benefits-mini-grid">
+                        <div class="benefit-mini-item">+400 imobiliárias parceiras</div>
+                        <div class="benefit-mini-item">+20 anos de experiência</div>
+                        <div class="benefit-mini-item">Time especializado</div>
+                        <div class="benefit-mini-item">Tecnologia própria</div>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="alert('Agendar conversa')">📅 Agendar conversa gratuita</button>
+                        <button class="btn-secondary" onclick="alert('Ver como funciona')">▶ Ver como funciona</button>
+                    </div>
+                </div>
+
+                <!-- Card da Calculadora -->
+                <div class="calculator-card">
+                    <div class="calculator-header">
+                        <h3>⚡ SIMULADOR GARANTEASY</h3>
+                        <span>beta</span>
+                    </div>
+                    <div class="iframe-container">
+                        <iframe src="https://rontani.github.io/souasf_estimativa_garanteasy/" 
+                                title="Simulador de receita Garanteasy"
+                                loading="lazy"
+                                allow="camera; microphone; fullscreen; payment">
+                        </iframe>
+                    </div>
+                    <div class="calculator-footer">
+                        <span>📊</span> Simule o potencial de receita para sua carteira de imóveis
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Problemas que Resolvemos (inspirada na L8) -->
+        <section class="problems-section">
+            <div class="container">
+                <span class="section-tag">PROBLEMAS QUE RESOLVEMOS</span>
+                <h2>Você enfrenta esses desafios?</h2>
+                
+                <div class="problems-grid">
+                    <div class="problem-item">
+                        <div class="problem-number">01</div>
+                        <h3>Margem cada vez menor</h3>
+                        <p>Boletos, seguros, taxas, comissões. O faturamento gira, mas o lucro encolhe.</p>
+                        <a href="#" class="problem-link" onclick="alert('Saiba mais sobre margem')">Alto impacto financeiro →</a>
+                    </div>
+                    <div class="problem-item">
+                        <div class="problem-number">02</div>
+                        <h3>Equipe sobrecarregada</h3>
+                        <p>Horas gastas com operacional que não gera novas locações nem novas vendas.</p>
+                        <a href="#" class="problem-link" onclick="alert('Saiba mais sobre produtividade')">Perda de produtividade →</a>
+                    </div>
+                    <div class="problem-item">
+                        <div class="problem-number">03</div>
+                        <h3>Tudo parece igual</h3>
+                        <p>Portais, franquias, discursos parecidos. O cliente não vê diferença — só preço.</p>
+                        <a href="#" class="problem-link" onclick="alert('Saiba mais sobre diferenciação')">Perda de competitividade →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diferenciais -->
+        <section class="differentials">
+            <div class="container">
+                <h2>A Garanteasy resolve isso</h2>
+                <div class="diff-grid">
+                    <div class="diff-item">
+                        <div class="diff-icon">📈</div>
+                        <h3>Aumentar Receita</h3>
+                        <p>Seguros deixam de ser "extra" e passam a gerar previsibilidade de caixa.</p>
+                        <button class="btn-outline" style="margin-top: 1.5rem; background: transparent; color: white; border-color: white;" onclick="alert('Saiba mais sobre receita')">Saiba mais</button>
+                    </div>
+                    <div class="diff-item">
+                        <div class="diff-icon">💰</div>
+                        <h3>Reduzir Custos</h3>
+                        <p>Taxas de boleto mais baixas, vistorias com condições exclusivas.</p>
+                        <button class="btn-outline" style="margin-top: 1.5rem; background: transparent; color: white; border-color: white;" onclick="alert('Saiba mais sobre custos')">Saiba mais</button>
+                    </div>
+                    <div class="diff-item">
+                        <div class="diff-icon">⚡</div>
+                        <h3>Eliminar Operacional</h3>
+                        <p>Tecnologia própria + time humano especializado cuidando do que hoje trava sua operação.</p>
+                        <button class="btn-outline" style="margin-top: 1.5rem; background: transparent; color: white; border-color: white;" onclick="alert('Saiba mais sobre operacional')">Saiba mais</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados rápidos -->
+        <section class="results">
+            <div class="container">
+                <h2>+400 imobiliárias já usam esta solução</h2>
+                <div class="case-grid">
+                    <div class="case-item">
+                        <div class="case-value">R$ 8.450 <span>/mês</span></div>
+                        <h4>Imobiliária Oliveira</h4>
+                        <p>150 imóveis locados • 40% de adesão</p>
+                        <span class="badge-success">⏱️ 22 dias para primeira comissão</span>
+                    </div>
+                    <div class="case-item">
+                        <div class="case-value">R$ 15.200 <span>/mês</span></div>
+                        <h4>Grupo Silva Imóveis</h4>
+                        <p>320 imóveis • Multiproteção</p>
+                        <span class="badge-success">⏱️ 35 dias para ROI</span>
+                    </div>
+                    <div class="case-item">
+                        <div class="case-value">R$ 4.200 <span>/mês</span></div>
+                        <h4>Lar Direito</h4>
+                        <p>80 imóveis • Primeiro mês</p>
+                        <span class="badge-success">⏱️ 12 dias para primeira venda</span>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn-primary" onclick="alert('Ver todos os cases')">📊 Ver todos os resultados</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulário de interesse -->
+        <section class="interest-section">
+            <div class="container interest-grid">
+                <div class="interest-content">
+                    <h2>Seja um <span>franqueado!</span></h2>
+                    <p>Preencha o formulário para manifestar seu interesse. Em breve nossa equipe entrará em contato.</p>
+                    <button class="btn-outline" style="background: transparent; color: white; border-color: white; padding: 1rem 2rem;" onclick="alert('Falar no WhatsApp')">📱 Prefere WhatsApp?</button>
+                </div>
+
+                <div class="interest-form">
+                    <form onsubmit="event.preventDefault(); alert('Obrigado! Em breve entraremos em contato.');">
+                        <div class="form-row">
+                            <input type="text" placeholder="NOME DA EMPRESA *" required>
+                            <input type="text" placeholder="NOME DO REPRESENTANTE *" required>
+                        </div>
+                        <div class="form-row">
+                            <select required>
+                                <option value="">QUAL O ESTADO? *</option>
+                                <option>SP</option><option>RJ</option><option>MG</option><option>ES</option>
+                            </select>
+                            <input type="email" placeholder="E-MAIL *" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="tel" placeholder="WHATSAPP *" required>
+                            <select required>
+                                <option value="">VOCÊ É DONO DE IMOBILIÁRIA? *</option>
+                                <option>Sim, sou proprietário</option>
+                                <option>Sim, sou sócio</option>
+                                <option>Não, mas represento</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="number" placeholder="QUANTOS IMÓVEIS VOCÊ TEM EM CARTEIRA? *" required>
+                        </div>
+                        <button type="submit" class="btn-submit">🔓 Quero ser um franqueado</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA final com múltiplos botões -->
+        <section class="final-cta">
+            <div class="container">
+                <h2>Pronto para transformar sua imobiliária?</h2>
+                <p>Escolha a melhor forma de começar:</p>
+                <div class="cta-buttons">
+                    <button class="btn-cta-primary" onclick="alert('Agendar conversa')">📅 Agendar conversa gratuita</button>
+                    <button class="btn-cta-secondary" onclick="alert('Falar no WhatsApp')">📱 Falar no WhatsApp</button>
+                    <button class="btn-cta-secondary" onclick="alert('Ver apresentação')">📊 Ver apresentação</button>
+                </div>
+                <p style="margin-top: 2rem; font-size: 0.9rem; color: #7c82a0;">30 minutos • Online ou presencial • Sem compromisso</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Garanteasy · A primeira franquia de seguros para imobiliárias do Brasil</p>
+            <div style="display: flex; gap: 2rem; justify-content: center; margin-top: 1rem;">
+                <a href="#" style="color: #5f6482; text-decoration: none;" onclick="alert('Política de privacidade')">Política de privacidade</a>
+                <a href="#" style="color: #5f6482; text-decoration: none;" onclick="alert('Termos de uso')">Termos de uso</a>
+                <a href="#" style="color: #5f6482; text-decoration: none;" onclick="alert('Falar com suporte')">Falar com suporte</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
